@@ -1,0 +1,164 @@
+{
+  "name": "claude-agent-vscode",
+  "displayName": "Claude Agent",
+  "description": "AI coding agent for VS Code — powered by the Claude Agent SDK",
+  "version": "0.1.0",
+  "publisher": "anthropic",
+  "engines": {
+    "vscode": "^1.90.0",
+    "node": ">=18.0.0"
+  },
+  "categories": [
+    "AI",
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "claude",
+    "ai",
+    "agent",
+    "coding",
+    "anthropic"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "claudeAgent.openChat",
+        "title": "Open Chat",
+        "category": "Claude Agent",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "claudeAgent.fix",
+        "title": "Fix Selection",
+        "category": "Claude Agent",
+        "icon": "$(wrench)"
+      },
+      {
+        "command": "claudeAgent.explain",
+        "title": "Explain Code",
+        "category": "Claude Agent",
+        "icon": "$(info)"
+      },
+      {
+        "command": "claudeAgent.commit",
+        "title": "Generate Commit Message",
+        "category": "Claude Agent",
+        "icon": "$(git-commit)"
+      },
+      {
+        "command": "claudeAgent.newSession",
+        "title": "New Session",
+        "category": "Claude Agent",
+        "icon": "$(add)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "claudeAgent.openChat",
+        "key": "ctrl+shift+a",
+        "mac": "cmd+shift+a"
+      },
+      {
+        "command": "claudeAgent.fix",
+        "key": "ctrl+shift+f",
+        "mac": "cmd+shift+f",
+        "when": "editorHasSelection"
+      },
+      {
+        "command": "claudeAgent.explain",
+        "key": "ctrl+shift+e",
+        "mac": "cmd+shift+e",
+        "when": "editorHasSelection"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "claudeAgent.openChat",
+          "group": "navigation@100",
+          "when": "true"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "claudeAgent.fix",
+          "group": "claudeAgent@1",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "claudeAgent.explain",
+          "group": "claudeAgent@2",
+          "when": "editorHasSelection"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "claudeAgent.newSession",
+          "when": "activeWebviewPanelId == claudeAgentChat",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Claude Agent",
+      "properties": {
+        "claudeAgent.apiKey": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Anthropic API key. Leave empty to use `ANTHROPIC_API_KEY` environment variable."
+        },
+        "claudeAgent.model": {
+          "type": "string",
+          "default": "claude-opus-4-6",
+          "enum": [
+            "claude-opus-4-6",
+            "claude-sonnet-4-6",
+            "claude-haiku-4-5"
+          ],
+          "description": "Claude model to use"
+        },
+        "claudeAgent.maxTurns": {
+          "type": "number",
+          "default": 50,
+          "description": "Maximum agent turns per request"
+        },
+        "claudeAgent.autoApproveEdits": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically approve file edits without prompting"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile && npm run build-webview",
+    "compile": "tsc -p ./tsconfig.json",
+    "watch": "tsc -watch -p ./tsconfig.json",
+    "build-webview": "vite build",
+    "dev-webview": "vite",
+    "package": "vsce package",
+    "test": "echo \"No tests configured\""
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.2.86",
+    "dotenv": "^17.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.37",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@types/vscode": "^1.110.0",
+    "@vitejs/plugin-react": "^6.0.1",
+    "@vscode/test-electron": "^2.5.2",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "typescript": "^6.0.2",
+    "vite": "^8.0.3",
+    "vsce": "^2.15.0"
+  }
+}
